@@ -1,0 +1,25 @@
+`$idle`, once `watch()` is called, will start a timeout which if expires, will enter a warning state countdown. Once the countdown reaches zero, `idle` will broadcast a timeout event indicating the user has timed out (where your app should log them out or whatever you like). If the user performs an action that triggers a watched DOM event that bubbles up to `document.body`, this will reset the idle/warning state and start the process over again.
+
+## $idleProvider
+
+The following methods can be used to configure `$idle`:
+
+* **activeOn(events)** (`string`, default `'mousemove keydown DOMMouseScroll mousewheel mousedown'`): These are the DOM events the service will watch to reset the idle timeout. Multiple events should be separated by a space.
+* **idleDuration(seconds)** (`integer`, default is 20min): The idle timeout duration in seconds. After this amount of time passes without the user performing an action that triggers one of the watched DOM events, the user is considered idle.
+* **warningDuration(seconds)** (`integer`, default is 30s): The warning duration in seconds. Once a user becomes idle, the warning countdown starts at this value and ticks down until it reaches 0, after which the user is considered timed out.
+* **autoResume(enabled)** (`boolean`, default is `true`): When `true`, user activity will automatically interrupt the warning countdown and reset the idle state. If `false`, you will need to manually call `watch()` when you want to start watching for idleness again.
+* **keepalive(enabled)** (`boolean`, default is `true`): When `true`, the `$keepalive` service is automatically stopped and started as needed.
+
+## $idle
+
+* **running()**: returns whether or not the `watch()` has been called and it is watching for idleness.
+* **idling()**: returns whether or not the user appears to be idle.
+* **watch()**: starts watching for idleness, or resets the idle/warning state and continues watching.
+* **unwatch()**: stops watching for idleness, and resets the idle/warning state.
+
+## DOM Events
+The events `$idle` watches are configurable. It is important to note that if the watched user events are prevented from bubbling up, `$idle` will not be reset and thus not work properly. Usually this is not a problem.
+
+## Integration with $keepalive
+
+By default, `$idle` will start `$keepalive` when `watch()` is called, and stop it when `unwatch()` is called. It will also stop `$keepalive` when the user goes idle, and start when they return. It will immediately ping once when they return, and then resume on the usual `$keepalive` interval after that.
