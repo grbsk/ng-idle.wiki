@@ -18,5 +18,5 @@ The following methods can be used to configure the `$keepalive` service:
 The following events are issued on the root scope:
 
 * **$keepalive** (no arguments): Each time a ping is to be made.
-* **$keepaliveRequest** (`event`, `data`, `status`): Each time an HTTP request has completed _**or failed**_ when pinging.
+* **$keepaliveResponse** (`event`, `data`, `status`): Each time an HTTP request has completed _**or failed**_ when pinging.
 
