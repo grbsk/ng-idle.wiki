@@ -4,9 +4,9 @@
 
 The following methods can be used to configure `$idle`:
 
-* **activeOn(events)** (`string`, default `'mousemove keydown DOMMouseScroll mousewheel mousedown'`): These are the DOM events the service will watch to reset the idle timeout. Multiple events should be separated by a space.
-* **idleDuration(seconds)** (`integer`, default is 20min): The idle timeout duration in seconds. After this amount of time passes without the user performing an action that triggers one of the watched DOM events, the user is considered idle.
-* **warningDuration(seconds)** (`integer`, default is 30s): The warning duration in seconds. Once a user becomes idle, the warning countdown starts at this value and ticks down until it reaches 0, after which the user is considered timed out.
+* **interrupt(events)** (`string`, default `'mousemove keydown DOMMouseScroll mousewheel mousedown'`): These are the DOM events the service will watch to reset the idle timeout. Multiple events should be separated by a space. _Note: Prior to v1.0, this method is called `activeOn`._
+* **idle(seconds)** (`integer`, default is 20min): The idle timeout duration in seconds. After this amount of time passes without the user performing an action that triggers one of the watched DOM events, the user is considered idle. _Note: Prior to v1.0, this method is called `idleDuration`._
+* **timeout(seconds)** (`integer`, default is 30s): The amount of time the user has to respond (in seconds) before they have been considered timed out. Set to `0` or `false` to disable this feature, if you want `$idle` to nothing but detect when a user is idle or not forever. _Note: Prior to v1.0, this method is called `warningDuration`, and could not be disabled; it always had to have a positive integer value._
 * **autoResume(enabled)** (`boolean`, default is `true`): When `true`, user activity will automatically interrupt the warning countdown and reset the idle state. If `false`, you will need to manually call `watch()` when you want to start watching for idleness again.
 * **keepalive(enabled)** (`boolean`, default is `true`): When `true`, the `$keepalive` service is automatically stopped and started as needed.
 
