@@ -12,6 +12,7 @@ The following methods can be used to configure the `$keepalive` service:
 * **start()**: Starts pinging periodically until `stop()` is called.
 * **stop()**: Stops pinging.
 * **ping()**: Performs one ping only.
+* **setInterval()**: Changes the interval value at runtime. You will need to restart the pinging process by calling `start()` manually for the changes to be reflected.
 
 ## Events
 
