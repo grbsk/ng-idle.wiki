@@ -17,4 +17,4 @@ These services may be used independently.
 
 ## Migrating to 1.0.0 from 0.x
 
-With the release of version 1.0.0, several large and breaking changes were introduced. [[This guide|migrate-to-1_0_0]] will detail the changes you need to make so your application will work again.
+With the release of version 1.0.0, several large and breaking changes were introduced. [[This guide|Migrating-to-version-1.0.0-from-0.x]] will detail the changes you need to make so your application will work again.
