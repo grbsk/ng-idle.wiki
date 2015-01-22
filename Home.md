@@ -13,6 +13,12 @@ Two principal services are provided: `Keepalive` and `Idle`. Each has a provider
 
 [[Read the documentation for `Idle` and `IdleProvider`|Idle and IdleProvider]]
 
+### Title Service (new in v1.0.0)
+
+`Title` is a service used to track and update the title. Specifically, it is used to remember the original title and display an idle warning message (that can be updated on a countdown) or the timed out message. It is used by the `title` directive to watch for `IdleWarn`, `IdleEnd` and `IdleTimedout` events broadcast on the root scope by `Idle`. You can also use it to change titles programmatically for other purposes, if you wish.
+
+[[Read the documentation for `Title`|Title]]
+
 These services may be used independently.
 
 ## Migrating to 1.0.0 from 0.x
