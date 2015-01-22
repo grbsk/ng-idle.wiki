@@ -15,14 +15,14 @@ If you are using AngularJs 1.2, you'll need to add an extra `title` attribute to
 
 ## `Title` Methods
 
-- *original(string:val)*: If `val` is specified, `Title` will store `val` as the "original" title of the document. If `val` is omitted, the "original" title value that has been previously set is returned. Tracking the original title is important when restoring the title after displaying, for example, the idle warning message. Normally, you will not need to use this unless you want to programmatically set the original title to a value different than what's declared on the document.
-- *value(string:val)*: If `val` is specified, changes the actual title of the document. If it is not specified, the value of the current document title is returned.
-- *store(bool:overwrite)*: If `overwrite` is `false` or unspecified, updates the "original" title with the current document title _if it has not already been stored_. If overwrite is `true`, the current document title is stored regardless.
-- *restore()*: If the original title was stored or set previously, sets the title to the original value.
+- **original(string:val)**: If `val` is specified, `Title` will store `val` as the "original" title of the document. If `val` is omitted, the "original" title value that has been previously set is returned. Tracking the original title is important when restoring the title after displaying, for example, the idle warning message. Normally, you will not need to use this unless you want to programmatically set the original title to a value different than what's declared on the document.
+- **value(string:val)**: If `val` is specified, changes the actual title of the document. If it is not specified, the value of the current document title is returned.
+- **store(bool:overwrite)**: If `overwrite` is `false` or unspecified, updates the "original" title with the current document title _if it has not already been stored_. If overwrite is `true`, the current document title is stored regardless.
+- **restore()**: If the original title was stored or set previously, sets the title to the original value.
 - *idleMessage(string:val)*: Gets or sets (if `val` is omitted) the text to use as the message displayed when the user is idle.
-- *timedOutMessage(string:val)*: Gets or sets (if `val` is omitted) the text to use as the message displayed when the user times out.
-- *setAsIdle(int:countdown)*: Stores the original title if it hasn't been already, determines the number minutes, seconds, and total seconds from `countdown`, and displays the `idleMessage` with the aforementioned values interpolated.
-- *setAsTimedOut()*: Stores the original title if it hasn't been already, and displays the `timedOutMessage`.
+- **timedOutMessage(string:val)**: Gets or sets (if `val` is omitted) the text to use as the message displayed when the user times out.
+- **setAsIdle(int:countdown)**: Stores the original title if it hasn't been already, determines the number minutes, seconds, and total seconds from `countdown`, and displays the `idleMessage` with the aforementioned values interpolated.
+- **setAsTimedOut()**: Stores the original title if it hasn't been already, and displays the `timedOutMessage`.
 
 ## Customizing the Idle Warning Message
 
