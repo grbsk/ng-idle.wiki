@@ -5,7 +5,7 @@
 The following methods can be used to configure the `Keepalive` service:
 
 * **http(value)** (`string` or `object`, default is `null`): If configured, these options will be used to issue a request using `$http`. If the value is null, no HTTP request will be issued. You can specify a string, which it will assume to be a URL to a simple GET request. Otherwise, you can use the same options `$http` takes. However, `cache` will always be `false`.
-* **interval(seconds)** (`integer`, default is 5 minutes): Must be greater than 0. This specifies how often the keepalive event is triggered and the HTTP request is issued.
+* **interval(seconds)** (`integer`, default is 10 minutes): Must be greater than 0. This specifies how often the keepalive event is triggered and the HTTP request is issued.
 
 ## Keepalive
 
