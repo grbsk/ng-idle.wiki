@@ -16,8 +16,10 @@ The following methods can be used to configure `Idle`:
 * **idling()**: returns whether or not the user appears to be idle.
 * **watch()**: starts watching for idleness, or resets the idle/warning state and continues watching.
 * **unwatch()**: stops watching for idleness, and resets the idle/warning state.
-* **setIdle()** (**new: v1.0.0**): updates the idle value (see `IdleProvider.idle()` above) and restarts the watch if its running.
-* **setTimeout()** (**new: v1.0.0**): updates the timeout value (see `IdleProvider.timeout()` above) and restarts the watch if its running.
+* **setIdle(int)** (**new: v1.0.0**): updates the idle value (see `IdleProvider.idle()` above) and restarts the watch if its running.
+* **setTimeout(int)** (**new: v1.0.0**): updates the timeout value (see `IdleProvider.timeout()` above) and restarts the watch if its running.
+* **getIdle()** (**new: v1.1.0**): gets the current idle value.
+* **getTimeout()** (**new: v1.1.0**): gets the current timeout value.
 
 ## DOM Events
 The events `Idle` watches are configurable. It is important to note that if the watched user events are prevented from bubbling up, `Idle` will not be reset and thus not work properly. Usually this is not a problem.
