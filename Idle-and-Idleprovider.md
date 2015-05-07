@@ -35,7 +35,7 @@ The events `Idle` watches are configurable. It is important to note that if the 
 
 The purpose of interrupt is to only reset the user's idle state if the user is allowed to return from idle at that point in time. `watch()` on the other hand completely ignores the rules and the user's current idle state and makes them active, and starts watching for idleness again. Calling `watch()` will always make them active and start watching for idleness. Internally, monitored DOM events call `interrupt()`, which effectively means that DOM events (such as clicking or scrolling) _can_ make a user active if they haven't already timed out and your configuration allows `autoResume`.
 
-You should use `interrupt()` if you have custom events or logic that you want to interrupt idleness according to the rules above. Otherwise, use `watch()` when you always want idleness interrupted. In almost all cases, you will likely just use `watch()`.
+You should only use `interrupt()` if you have custom events or logic that you want to interrupt idleness according to the rules above. Otherwise, use `watch()` when you always want idle state reset. In almost all cases, you will likely just use `watch()`.
 
 ## Integration with Keepalive
 
