@@ -37,4 +37,4 @@ The event parameters have otherwise not changed. If you searched and replaced th
 
 Dropped the `ng-` prefix from directives.
 
-* `ngIdleCountdown` -> `IdleCountdown`
+* `ngIdleCountdown` -> `IdleCountdown` (HTML: `ng-idle-countdown` -> `idle-countdown`)
