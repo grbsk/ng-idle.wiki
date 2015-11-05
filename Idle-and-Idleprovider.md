@@ -1,4 +1,4 @@
-`Idle`, once `watch()` is called, will start a timeout which if expires, will enter a warning state countdown. Once the countdown reaches zero, `idle` will broadcast a timeout event indicating the user has timed out (where your app should log them out or whatever you like). If the user performs an action that triggers a watched DOM event that bubbles up to `document.body`, this will reset the idle/warning state and start the process over again.
+`Idle`, once `watch()` is called, will start a timeout which if expires, will enter a warning state countdown. Once the countdown reaches zero, `idle` will broadcast a timeout event indicating the user has timed out (where your app should log them out or whatever you like). If the user performs an action that triggers a watched DOM event that bubbles up to `document.html`, this will reset the idle/warning state and start the process over again.
 
 ## IdleProvider
 
