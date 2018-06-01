@@ -9,7 +9,7 @@ Two principal services are provided: `Keepalive` and `Idle`. Each has a provider
 [[Read the documentation for `Keepalive` and `KeepaliveProvider`|Keepalive and KeepaliveProvider]]
 
 ### Idle Service
-`Idle` is used to watch for user events to bubble up to `document.body`. Once you start watching for idleness, a timeout will start. If that timeout expires, it will broadcast the `IdleStart` event on the root scope enter the warning phase. During the warning phase, the `IdleWarn` event will be broadcast every second, counting down to zero. When the countdown hits zero, the `IdleTimeout` event is broadcast, indicating the user's session has expired. If at any time the user triggers a watched event, it will reset the idle and warning timeouts and states and broadcast the `IdleEnd` event on the root scope. If the user keeps clicking, scrolling, etc. within the idle duration, they can ostensibly stay logged in forever.
+`Idle` is used to watch for user events to bubble up to `document.body`. Once you start watching for idleness, a timeout will start. If that timeout expires, it will broadcast the `IdleStart` event on the root scope and enter the warning phase. During the warning phase, the `IdleWarn` event will be broadcast every second, counting down to zero. When the countdown hits zero, the `IdleTimeout` event is broadcast, indicating the user's session has expired. If at any time the user triggers a watched event, it will reset the idle and warning timeouts and states and broadcast the `IdleEnd` event on the root scope. If the user keeps clicking, scrolling, etc. within the idle duration, they can ostensibly stay logged in forever.
 
 [[Read the documentation for `Idle` and `IdleProvider`|Idle and IdleProvider]]
 
