@@ -1,7 +1,7 @@
 
 ## Overview
 
-Two principal services are provided: `Keepalive` and `Idle`. Each has a provider that can be used to configure options. They both communicate to the angular application through events on the root scope.
+Two principal services are provided: `Keepalive` and `Idle`. Each has a provider that can be used to configure options. They both communicate with the angular application through events on the root scope.
 
 ### Keepalive Service
 `Keepalive` is used to periodically broadcast the `Keepalive` event on the root scope. You can listen on this event and respond however you like. Usually, you'd make an HTTP request to some endpoint to keep the user's session alive. As such, it can be configured to make an `$http` request for you.
